@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alok — UI/UX Designer & Full Stack Developer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0d0d1a;
+      --bg-card: #12122a;
+      --bg-card2: #1a1a35;
+      --purple: #7c3aed;
+      --blue: #2563eb;
+      --purple-light: #a78bfa;
+      --blue-light: #60a5fa;
+      --text: #f1f1f5;
+      --text-muted: #9090b0;
+      --border: rgba(124, 58, 237, 0.25);
+      --glow: 0 0 24px rgba(124, 58, 237, 0.35);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--purple); border-radius: 3px; }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 4rem;
+      background: rgba(13, 13, 26, 0.85);
+      border-bottom: 0.5px solid var(--border);
+    }
+    .nav-logo {
+      font-size: 1.2rem; font-weight: 700;
+      background: linear-gradient(135deg, var(--purple-light), var(--blue-light));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: var(--text-muted); text-decoration: none; font-size: 0.875rem; font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--purple-light); }
+
+    /* SECTION BASE */
+    section { padding: 6rem 4rem; max-width: 1100px; margin: 0 auto; }
+
+    /* ── PAGE 1: HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; justify-content: center;
+      position: relative; padding-top: 8rem;
+      max-width: 100%;
+    }
+
+    .hero-inner { max-width: 1100px; margin: 0 auto; padding: 0 4rem; }
+
+    canvas#bg-canvas {
+      position: fixed; top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: 0; pointer-events: none;
+    }
+
+    .hero-content { position: relative; z-index: 1; }
+
+    .hero-eyebrow {
+      font-size: 0.8rem; font-weight: 600; letter-spacing: 0.15em;
+      color: var(--purple-light); text-transform: uppercase;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero-name {
+      font-size: clamp(3rem, 7vw, 5.5rem);
+      font-weight: 800; line-height: 1.05;
+      background: linear-gradient(135deg, #fff 30%, var(--purple-light) 70%, var(--blue-light));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      margin-bottom: 0.8rem;
+    }
+
+    .hero-title {
+      font-size: clamp(1rem, 2.5vw, 1.35rem);
+      font-weight: 400; color: var(--text-muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-tagline {
+      font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+      font-weight: 500; color: var(--text);
+      min-height: 2rem;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 2px; height: 1.2em;
+      background: var(--purple-light);
+      margin-left: 2px;
+      vertical-align: middle;
+      animation: blink 1s step-end infinite;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    .hero-cta {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      margin-top: 2.5rem;
+    }
+
+    .btn {
+      padding: 0.75rem 1.75rem;
+      border-radius: 8px;
+      font-size: 0.9rem; font-weight: 600;
+      cursor: pointer; text-decoration: none;
+      transition: all 0.25s ease;
+      display: inline-flex; align-items: center; gap: 0.5rem;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--purple), var(--blue));
+      color: #fff; border: none;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(124, 58, 237, 0.45);
+    }
+    .btn-outline {
+      background: transparent; color: var(--text);
+      border: 1.5px solid var(--border);
+    }
+    .btn-outline:hover {
+      border-color: var(--purple-light);
+      color: var(--purple-light);
+      transform: translateY(-2px);
+    }
+
+    /* ── PAGE 2: ABOUT ── */
+    #about {
+      border-top: 0.5px solid var(--border);
+      border-bottom: 0.5px solid var(--border);
+    }
+
+    .section-label {
+      font-size: 0.75rem; font-weight: 600; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--purple-light);
+      margin-bottom: 0.75rem;
+    }
+
+    .about-intro {
+      font-size: 1.15rem; font-weight: 400; color: var(--text-muted);
+      max-width: 680px; line-height: 1.75;
+      margin-bottom: 2.5rem;
+    }
+
+    .badges {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      margin-bottom: 3rem;
+    }
+
+    .badge {
+      display: flex; align-items: center; gap: 0.6rem;
+      padding: 0.6rem 1.2rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 40px;
+      font-size: 0.875rem; font-weight: 500;
+      color: var(--text);
+      opacity: 0; transform: translateY(20px);
+      transition: all 0.3s ease;
+    }
+    .badge.visible { opacity: 1; transform: translateY(0); }
+    .badge:hover { border-color: var(--purple-light); box-shadow: var(--glow); }
+
+    .badge-icon { font-size: 1.1rem; }
+
+    .ticker-wrap {
+      overflow: hidden;
+      white-space: nowrap;
+      border-top: 0.5px solid var(--border);
+      padding-top: 1.5rem;
+    }
+
+    .ticker {
+      display: inline-flex; gap: 3rem;
+      animation: ticker 18s linear infinite;
+    }
+
+    .ticker-item {
+      font-size: 0.85rem; font-weight: 500;
+      color: var(--text-muted);
+      display: inline-flex; align-items: center; gap: 0.5rem;
+    }
+    .ticker-item::before {
+      content: '◆';
+      font-size: 0.45rem;
+      color: var(--purple);
+    }
+
+    @keyframes ticker {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* ── PAGE 3: DESIGN PROJECTS ── */
+    #design {
+      border-bottom: 0.5px solid var(--border);
+    }
+
+    .section-heading {
+      font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+      font-weight: 700; margin-bottom: 0.5rem;
+    }
+
+    .section-sub {
+      color: var(--text-muted); font-size: 0.95rem;
+      margin-bottom: 3rem;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      opacity: 0; transform: translateY(30px);
+      cursor: pointer;
+    }
+    .project-card.visible { opacity: 1; transform: translateY(0); }
+
+    .project-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--purple);
+      box-shadow: 0 0 32px rgba(124, 58, 237, 0.3);
+    }
+
+    .project-img {
+      width: 100%; height: 200px;
+      background: linear-gradient(135deg, #1a1a35, #0d0d2a);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3rem;
+      overflow: hidden;
+    }
+    .project-img img {
+      width: 100%; height: 100%; object-fit: cover;
+    }
+    .project-img .placeholder {
+      font-size: 3rem;
+    }
+
+    .project-body { padding: 1.25rem; }
+
+    .project-tag {
+      font-size: 0.7rem; font-weight: 600;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--purple-light);
+      margin-bottom: 0.5rem;
+    }
+
+    .project-title {
+      font-size: 1.05rem; font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .project-desc {
+      font-size: 0.83rem; color: var(--text-muted);
+      line-height: 1.6; margin-bottom: 1rem;
+    }
+
+    .ai-badge {
+      display: inline-block;
+      padding: 0.3rem 0.75rem;
+      background: rgba(124, 58, 237, 0.15);
+      border: 1px solid rgba(124, 58, 237, 0.4);
+      border-radius: 20px;
+      font-size: 0.72rem; font-weight: 600;
+      color: var(--purple-light);
+    }
+
+    /* ── PAGE 4: DEV PROJECTS ── */
+    #dev { border-bottom: 0.5px solid var(--border); }
+
+    .dev-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+
+    .dev-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      opacity: 0; transform: translateX(-30px);
+      transition: all 0.35s ease;
+    }
+    .dev-card.visible { opacity: 1; transform: translateX(0); }
+    .dev-card:hover {
+      border-color: var(--blue-light);
+      box-shadow: 0 0 20px rgba(37, 99, 235, 0.2);
+    }
+
+    .dev-card-title {
+      font-size: 0.95rem; font-weight: 600;
+      margin-bottom: 0.75rem;
+    }
+
+    .tech-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1rem; }
+
+    .tech-tag {
+      padding: 0.25rem 0.6rem;
+      background: rgba(37, 99, 235, 0.1);
+      border: 1px solid rgba(37, 99, 235, 0.25);
+      border-radius: 4px;
+      font-size: 0.7rem; font-weight: 500;
+      color: var(--blue-light);
+    }
+
+    .dev-link {
+      display: inline-flex; align-items: center; gap: 0.3rem;
+      font-size: 0.8rem; font-weight: 600;
+      color: var(--purple-light); text-decoration: none;
+      transition: gap 0.2s;
+    }
+    .dev-link:hover { gap: 0.5rem; }
+
+    /* ── PAGE 5: CONTACT ── */
+    #contact { text-align: center; }
+
+    .contact-heading {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--text), var(--purple-light));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      margin-bottom: 1rem;
+    }
+
+    .contact-sub {
+      color: var(--text-muted); font-size: 1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .contact-email {
+      display: inline-block;
+      font-size: 1.1rem; font-weight: 500;
+      color: var(--purple-light); text-decoration: none;
+      border-bottom: 1px solid rgba(124, 58, 237, 0.4);
+      padding-bottom: 2px; margin-bottom: 2.5rem;
+      transition: border-color 0.2s;
+    }
+    .contact-email:hover { border-color: var(--purple-light); }
+
+    .social-buttons {
+      display: flex; gap: 1rem; justify-content: center;
+      flex-wrap: wrap; margin-bottom: 4rem;
+    }
+
+    .footer-copy {
+      font-size: 0.78rem; color: var(--text-muted);
+      border-top: 0.5px solid var(--border);
+      padding-top: 2rem;
+    }
+
+    .footer-fade { opacity: 0; transform: translateY(20px); transition: all 0.5s ease; }
+    .footer-fade.visible { opacity: 1; transform: translateY(0); }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      section { padding: 4rem 1.5rem; }
+      .hero-inner { padding: 0 1.5rem; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .dev-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">Alok.</div>
+    <ul class="nav-links">
+      <li><a href="#hero">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#design">Design</a></li>
+      <li><a href="#dev">Dev</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- PAGE 1: HERO -->
+  <div id="hero">
+    <div class="hero-inner">
+      <div class="hero-content">
+        <p class="hero-eyebrow">✦ Available for freelance work</p>
+        <h1 class="hero-name">Alok</h1>
+        <p class="hero-title">UI/UX Designer &amp; Full Stack Developer</p>
+        <p class="hero-tagline"><span id="typed-text"></span><span class="cursor"></span></p>
+        <div class="hero-cta">
+          <a href="#design" class="btn btn-primary">View Designs ↓</a>
+          <a href="#dev" class="btn btn-outline">View Dev Portfolio →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE 2: ABOUT -->
+  <section id="about">
+    <p class="section-label">About Me</p>
+    <p class="about-intro">
+      I bridge the gap between design and engineering — crafting interfaces that look stunning and code that actually works. Currently building <strong>Perfect Moto</strong>, a premium motorcycle accessories platform for Indian riders.
+    </p>
+    <div class="badges">
+      <div class="badge">
+        <span class="badge-icon">🎨</span> UI/UX Design
+      </div>
+      <div class="badge">
+        <span class="badge-icon">⚡</span> MERN Stack
+      </div>
+      <div class="badge">
+        <span class="badge-icon">🤖</span> AI Tools
+      </div>
+    </div>
+    <div class="ticker-wrap">
+      <div class="ticker" id="ticker">
+        <span class="ticker-item">Figma</span>
+        <span class="ticker-item">Canva</span>
+        <span class="ticker-item">React</span>
+        <span class="ticker-item">Node.js</span>
+        <span class="ticker-item">MongoDB</span>
+        <span class="ticker-item">Express</span>
+        <span class="ticker-item">ChatGPT</span>
+        <span class="ticker-item">Claude</span>
+        <span class="ticker-item">Gemini</span>
+        <span class="ticker-item">Tailwind CSS</span>
+        <span class="ticker-item">GitHub</span>
+        <span class="ticker-item">VS Code</span>
+        <!-- duplicate for seamless loop -->
+        <span class="ticker-item">Figma</span>
+        <span class="ticker-item">Canva</span>
+        <span class="ticker-item">React</span>
+        <span class="ticker-item">Node.js</span>
+        <span class="ticker-item">MongoDB</span>
+        <span class="ticker-item">Express</span>
+        <span class="ticker-item">ChatGPT</span>
+        <span class="ticker-item">Claude</span>
+        <span class="ticker-item">Gemini</span>
+        <span class="ticker-item">Tailwind CSS</span>
+        <span class="ticker-item">GitHub</span>
+        <span class="ticker-item">VS Code</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 3: DESIGN PROJECTS -->
+  <section id="design">
+    <p class="section-label">Design Work</p>
+    <h2 class="section-heading">Selected Design Projects</h2>
+    <p class="section-sub">UI/UX design powered by AI-assisted workflows</p>
+
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <div class="project-img">
+          <img src="images/dashboard.png" alt="Loan Servicer Dashboard" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <div class="placeholder" style="display:none;">💹</div>
+        </div>
+        <div class="project-body">
+          <p class="project-tag">Fintech / Dashboard</p>
+          <h3 class="project-title">Loan Servicer Dashboard</h3>
+          <p class="project-desc">AI-powered loan servicing dashboard with real-time metrics, portfolio tracking and delinquency monitoring.</p>
+          <span class="ai-badge">✦ AI Assisted Design</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-img">
+          <img src="images/visitpass.png" alt="VisitPass Mobile App" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <div class="placeholder" style="display:none;">📱</div>
+        </div>
+        <div class="project-body">
+          <p class="project-tag">Mobile / Security</p>
+          <h3 class="project-title">VisitPass Mobile App</h3>
+          <p class="project-desc">Cross-platform visitor management app with QR scanning, real-time status tracking and role-based access.</p>
+          <span class="ai-badge">✦ AI Assisted Design</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-img">
+          <img src="images/landing.png" alt="Synapse AI Landing Page" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <div class="placeholder" style="display:none;">🧠</div>
+        </div>
+        <div class="project-body">
+          <p class="project-tag">SaaS / Landing Page</p>
+          <h3 class="project-title">Synapse AI Landing Page</h3>
+          <p class="project-desc">High-converting SaaS landing page for an AI automation platform with dark futuristic aesthetic.</p>
+          <span class="ai-badge">✦ AI Assisted Design</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-img">
+          <img src="images/schedule.png" alt="College Schedule Admin" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <div class="placeholder" style="display:none;">🏫</div>
+        </div>
+        <div class="project-body">
+          <p class="project-tag">EdTech / Admin Panel</p>
+          <h3 class="project-title">College Schedule Admin</h3>
+          <p class="project-desc">Enterprise admin panel for lecture scheduling with conflict detection and instructor management.</p>
+          <span class="ai-badge">✦ AI Assisted Design</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PAGE 4: DEV PROJECTS -->
+  <section id="dev">
+    <p class="section-label">Development Work</p>
+    <h2 class="section-heading">Also a Full Stack Developer</h2>
+    <p class="section-sub">Real projects. Real code. Real deployments.</p>
+
+    <div class="dev-grid">
+
+      <div class="dev-card">
+        <h3 class="dev-card-title">Visitor Pass Management System</h3>
+        <div class="tech-tags">
+          <span class="tech-tag">React</span>
+          <span class="tech-tag">Node.js</span>
+          <span class="tech-tag">MongoDB</span>
+          <span class="tech-tag">Express</span>
+        </div>
+    <a href="https://visitors-passmanagement.netlify.app" class="dev-link" target="_blank" rel="noopener">View Project →</a>
+      </div>
+
+      <div class="dev-card">
+        <h3 class="dev-card-title">Online Lecture Scheduling</h3>
+        <div class="tech-tags">
+          <span class="tech-tag">MERN Stack</span>
+          <span class="tech-tag">REST API</span>
+          <span class="tech-tag">JWT Auth</span>
+        </div>
+    <a href="https://online-lecture-schedule.netlify.app/" class="dev-link" target="_blank" rel="noopener">View Project →</a>
+      </div>
+
+      <div class="dev-card">
+        <h3 class="dev-card-title">MERN Stack App</h3>
+        <div class="tech-tags">
+          <span class="tech-tag">MongoDB</span>
+          <span class="tech-tag">Express</span>
+          <span class="tech-tag">React</span>
+          <span class="tech-tag">Node.js</span>
+        </div>
+    <a href="https://mongodb-to-do.netlify.app" class="dev-link" target="_blank" rel="noopener">View Project →</a></div>
+
+    </div>
+  </section>
+
+  <!-- PAGE 5: CONTACT -->
+  <section id="contact">
+    <div class="footer-fade">
+      <h2 class="contact-heading">Let's work together.</h2>
+      <p class="contact-sub">Open to freelance projects, collaborations, and full-time opportunities.</p>
+      <a class="contact-email" href="mailto:alokgupta7208@gmail.com">alokgupta7208@gmail.com</a>
+      <div class="social-buttons">
+<a href="https://linkedin.com/in/alokgupta2004" class="btn btn-primary" target="_blank" rel="noopener">LinkedIn ↗</a>
+<a href="https://github.com/alokgupta2306" class="btn btn-outline" target="_blank" rel="noopener">GitHub ↗</a>        <a href="#" class="btn btn-outline">Dev Portfolio ↗</a>
+      </div>
+      <p class="footer-copy">© 2025 Alok. Designed &amp; developed with ♥ and Claude.</p>
+    </div>
+  </section>
+
+  <script>
+    /* ── FLOATING DOTS BACKGROUND ── */
+    const canvas = document.getElementById('bg-canvas');
+    const ctx = canvas.getContext('2d');
+    let dots = [];
+
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    for (let i = 0; i < 70; i++) {
+      dots.push({
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight,
+        r: Math.random() * 2 + 0.5,
+        dx: (Math.random() - 0.5) * 0.35,
+        dy: (Math.random() - 0.5) * 0.35,
+        a: Math.random() * 0.5 + 0.1
+      });
+    }
+
+    function drawDots() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      dots.forEach(d => {
+        ctx.beginPath();
+        ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(124, 58, 237, ${d.a})`;
+        ctx.fill();
+        d.x += d.dx; d.y += d.dy;
+        if (d.x < 0 || d.x > canvas.width) d.dx *= -1;
+        if (d.y < 0 || d.y > canvas.height) d.dy *= -1;
+      });
+      requestAnimationFrame(drawDots);
+    }
+    drawDots();
+
+    /* ── TYPING ANIMATION ── */
+    const taglines = [
+      "I design experiences, not just interfaces.",
+      "Turning ideas into pixel-perfect products.",
+      "Where design meets engineering.",
+    ];
+    let tIdx = 0, cIdx = 0, deleting = false;
+    const el = document.getElementById('typed-text');
+
+    function type() {
+      const current = taglines[tIdx];
+      if (!deleting) {
+        el.textContent = current.slice(0, ++cIdx);
+        if (cIdx === current.length) { deleting = true; setTimeout(type, 1800); return; }
+      } else {
+        el.textContent = current.slice(0, --cIdx);
+        if (cIdx === 0) { deleting = false; tIdx = (tIdx + 1) % taglines.length; }
+      }
+      setTimeout(type, deleting ? 40 : 70);
+    }
+    type();
+
+    /* ── SCROLL REVEAL ── */
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+          const delay = e.target.dataset.delay || 0;
+          setTimeout(() => e.target.classList.add('visible'), delay);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.badge').forEach((el, i) => {
+      el.dataset.delay = i * 120;
+      observer.observe(el);
+    });
+
+    document.querySelectorAll('.project-card').forEach((el, i) => {
+      el.dataset.delay = i * 150;
+      observer.observe(el);
+    });
+
+    document.querySelectorAll('.dev-card').forEach((el, i) => {
+      el.dataset.delay = i * 120;
+      observer.observe(el);
+    });
+
+    document.querySelectorAll('.footer-fade').forEach(el => observer.observe(el));
+
+    /* ── ACTIVE NAV ── */
+    const sections = document.querySelectorAll('section, #hero');
+    const navLinks = document.querySelectorAll('.nav-links a');
+
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(s => {
+        if (window.scrollY >= s.offsetTop - 120) current = s.id;
+      });
+      navLinks.forEach(a => {
+        a.classList.remove('active');
+        if (a.getAttribute('href') === '#' + current) a.classList.add('active');
+      });
+    });
+  </script>
+
+</body>
+</html>
